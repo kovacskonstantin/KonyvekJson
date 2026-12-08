@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -80,6 +83,7 @@ namespace KonyvekJson
     }
     public partial class MainWindow : Window
     {
+        Konyvtar konyvek;
         public MainWindow()
         {
             InitializeComponent();
@@ -87,14 +91,25 @@ namespace KonyvekJson
 
         private void Adatlekeres(object sender, RoutedEventArgs e)
         {
-
+            string jsonfile = File.ReadAllText("konyvek.json");
+            konyvek = JsonSerializer.Deserialize<Konyvtar>(jsonfile);
+            dataGrid.ItemsSource = konyvek.konyvtar;
         }
 
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
 
         }
-
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<Konyvtar>(konyvek, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
         private void torles(object sender, RoutedEventArgs e)
         {
 

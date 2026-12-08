@@ -2,6 +2,7 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -52,7 +53,9 @@ namespace KonyvekJson
             this.elkeszult = elkeszult;
         }
 
+        [JsonIgnore]
         public string szerzokSzoveg => string.Join(", ", szerzok);
+        [JsonIgnore]
         public string kategoriakSzoveg => string.Join(", ", kategoriak);
     }
 
@@ -101,7 +104,21 @@ namespace KonyvekJson
 
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
+            try
+            {
+                Kiado kiado = new Kiado(kiadoneve.Text, int.Parse(kiadaseve.Text), orszag.Text);
+                List<string> szerzoLista = szerzok.Text.Split(',').Select(s => s.Trim()).ToList();
+                List<string> kategoriaLista = kategoriak.Text.Split(',').Select(s => s.Trim()).ToList();
 
+                Konyv ujkonyv = new Konyv(cim.Text, szerzoLista, kiado, int.Parse(oldalszam.Text), kategoriaLista, int.Parse(ar.Text), elkeszült.IsChecked == true);
+                konyvek.konyvtar.Add(ujkonyv);
+                jsonkiiras();
+                dataGrid.Items.Refresh();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void jsonkiiras()
         {

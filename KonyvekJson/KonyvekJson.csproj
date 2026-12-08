@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <None Update="konyvek.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 

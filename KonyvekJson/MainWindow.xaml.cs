@@ -132,7 +132,12 @@ namespace KonyvekJson
         }
         private void torles(object sender, RoutedEventArgs e)
         {
-
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                konyvek.konyvtar.Remove((Konyv)dataGrid.SelectedItem);
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
         }
 
         private void modositas(object sender, RoutedEventArgs e)

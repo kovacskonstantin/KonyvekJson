@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJson"
         mc:Ignorable="d"
-        Title="Könyvek" Height="450" Width="800">
+        Title="Könyvek" Height="700" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"></ColumnDefinition>
@@ -13,7 +13,29 @@
         </Grid.ColumnDefinitions>
         <StackPanel>
             <Button Content="Adatok lekérése" Click="Adatlekeres" Margin="5"></Button>
+            <Label Content="Cím:"/>
+            <TextBox x:Name="cim" Margin="5"/>
+            <Label Content="Szerző/Szerzők:"/>
+            <TextBox x:Name="szerzok" Margin="5"/>
+            <Label Content="Kiadó neve:"/>
+            <TextBox x:Name="kiadoneve" Margin="5"/>
+            <Label Content="Kiadás éve:"/>
+            <TextBox x:Name="kiadaseve" Margin="5"/>
+            <Label Content="Ország:"/>
+            <TextBox x:Name="orszag" Margin="5"/>
+            <Label Content="Oldalszám:"/>
+            <TextBox x:Name="oldalszam" Margin="5"/>
+            <Label Content="Kategoria/Kategoriák:"/>
+            <TextBox x:Name="kategoriak" Margin="5"/>
+            <Label Content="Ár:"/>
+            <TextBox x:Name="ar" Margin="5"/>
+            <Label Content="Elkészült:"/>
+            <CheckBox x:Name="elkeszült" Margin="5"/>
+
+            <Button Content="Hozzáadás" Click="hozzaadas" Margin="10"></Button>
+            <Button Content="Törlés" Click="torles" Margin="10"></Button>
+            <Button Content="Módosítás" Click="modositas" Margin="10"></Button>
         </StackPanel>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" ></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="betoltes" ></DataGrid>
     </Grid>
 </Window>

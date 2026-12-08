@@ -89,5 +89,25 @@ namespace KonyvekJson
         {
 
         }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

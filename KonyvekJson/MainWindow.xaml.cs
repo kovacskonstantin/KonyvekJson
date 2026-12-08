@@ -51,6 +51,9 @@ namespace KonyvekJson
             this.ar = ar;
             this.elkeszult = elkeszult;
         }
+
+        public string szerzokSzoveg => string.Join(", ", szerzok);
+        public string kategoriakSzoveg => string.Join(", ", kategoriak);
     }
 
     public class Kiado

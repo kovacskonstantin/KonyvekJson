@@ -36,6 +36,16 @@
             <Button Content="Törlés" Click="torles" Margin="10"></Button>
             <Button Content="Módosítás" Click="modositas" Margin="10"></Button>
         </StackPanel>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="betoltes" ></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="False" SelectionChanged="betoltes">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}"/>
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding szerzokSzoveg}"/>
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado}"/>
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}"/>
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding kategoriakSzoveg}"/>
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar}"/>
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

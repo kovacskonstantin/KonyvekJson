@@ -5,8 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJson"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Könyvek" Height="450" Width="800">
     <Grid>
-            
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+            <Button Content="Adatok lekérése" Click="Adatlekeres" Margin="5"></Button>
+        </StackPanel>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" ></DataGrid>
     </Grid>
 </Window>

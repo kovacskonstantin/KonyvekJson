@@ -20,5 +20,10 @@ namespace KonyvekJson
         {
             InitializeComponent();
         }
+
+        private void Adatlekeres(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
